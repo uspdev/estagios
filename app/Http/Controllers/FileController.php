@@ -117,11 +117,16 @@ class FileController extends Controller
      */
     public function show(File $file)
     {
-        $filename = $file->original_name;
-        $path = Storage::disk('local')->path($file->path);
-        $pdf = Response::make(file_get_contents($path), 200);
-        $pdf->header('Content-Type', 'application/pdf', 'filename="'.$filename.'"');
-        return $pdf;
+        $disk = Storage::disk();
+
+        if (!$file->path || !$disk->exists($file->path)) {
+            \Log::warning("Arquivo {$file->id} não encontrado no storage: {$file->path}");
+            abort(404, 'Arquivo não encontrado.');
+        }
+
+        return $disk->response($file->path, $file->original_name, [
+            'Content-Type' => 'application/pdf',
+        ], 'inline');
     }
 
     /**
