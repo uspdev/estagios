@@ -17,6 +17,7 @@
         "laravel/tinker": "^2.0",
         "laravel/ui": "^4.0",
         "laravellegends/pt-br-validator": "^12.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "livewire/livewire": "^3.4",
         "owen-it/laravel-auditing": "^14.0",
         "rap2hpoutre/fast-excel": "^5.4",
