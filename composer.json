@@ -25,6 +25,7 @@
         "spatie/laravel-settings": "^3.3",
         "symfony/http-client": "^7.1",
         "symfony/mailgun-mailer": "^7.1",
+        "uspdev/cache": "^1.1",
         "uspdev/laravel-usp-faker": "^1.0",
         "uspdev/laravel-usp-theme": "^2.0",
         "uspdev/laravel-usp-validators": "^1.0",
